@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thiệp mời sinh nhật Diễm My</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#050505;color:white;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden}
+#cover{position:fixed;inset:0;z-index:5;background:radial-gradient(circle,#282018,#050505 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#cover h1{font-size:clamp(28px,7vw,52px);margin:0 0 12px} #cover p{color:#ddd}
+button,.map{border:0;border-radius:999px;padding:16px 28px;font-size:18px;font-weight:700;background:linear-gradient(135deg,#ff7a00,#ffb000);color:#111;cursor:pointer;text-decoration:none;box-shadow:0 8px 30px #ff790055}
+#count{font-size:min(35vw,220px);font-weight:900;color:#ff8a00;position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#050505}
+#card{display:none;width:min(720px,100%);padding:18px;text-align:center;animation:pop .8s ease}
+#card img{width:100%;border-radius:18px;box-shadow:0 12px 45px #000} .map{display:inline-block;margin:20px auto 35px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:10}
+@keyframes pop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+</style></head>
+<body>
+<div id="cover"><h1>🎁 Bạn có một lời mời bất ngờ!</h1><p>Nhấn nút bên dưới để mở thiệp</p><button onclick="openCard()">MỞ THIỆP</button></div>
+<div id="count"></div><canvas id="fx"></canvas>
+<main id="card"><img src="thiep.jpg" alt="Thiệp mời sinh nhật"><br><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps?q=KA3+N%C6%B0%E1%BB%9Bng,+12/4+%C4%90%C6%B0%E1%BB%9Dng+s%E1%BB%91+9,+khu+ph%E1%BB%91+3,+Linh+Xu%C3%A2n,+H%E1%BB%93+Ch%C3%AD+Minh&ftid=0x317527003ce91b43:0x202119a679e018d4&entry=gps&shh=CAE&lucs=,94297699,94231188,94280568,47071704,94218641,94282134,100813464,94286869,100820242&g_ep=CAISEjI2LjI4LjAuOTQyOTUxNTM4MBgAINeCAypTLDk0Mjk3Njk5LDk0MjMxMTg4LDk0MjgwNTY4LDQ3MDcxNzA0LDk0MjE4NjQxLDk0MjgyMTM0LDEwMDgxMzQ2NCw5NDI4Njg2OSwxMDA4MjAyNDJCAlZO&skid=16366583-b351-4009-a7d2-15e7953a8efb&g_st=ic">📍 CHỈ ĐƯỜNG ĐẾN KA3 NƯỚNG</a></main>
+<script>
+const count=document.getElementById('count'),cover=document.getElementById('cover'),card=document.getElementById('card');
+function openCard(){cover.style.display='none';count.style.display='flex';let n=3;count.textContent=n;
+let t=setInterval(()=>{n--;if(n>0) count.textContent=n;else{clearInterval(t);count.textContent='🎉';setTimeout(()=>{count.style.display='none';card.style.display='block';document.body.style.display='block';confetti();},500)}},850)}
+function confetti(){
+const c=document.getElementById('fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let p=Array.from({length:180},()=>({x:innerWidth/2,y:innerHeight*.25,vx:(Math.random()-.5)*18,vy:Math.random()*-12-3,g:.35,r:Math.random()*6+3,a:Math.random()*6.28}));
+let colors=['#ff6b00','#ffb000','#fff','#e33','#f6c'];
+let f=0;(function draw(){x.clearRect(0,0,c.width,c.height);p.forEach((q,i)=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.g;q.a+=.15;x.save();x.translate(q.x,q.y);x.rotate(q.a);x.fillStyle=colors[i%colors.length];x.fillRect(-q.r,-q.r/2,q.r*2,q.r);x.restore()});if(f++<180)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height)})()
+}
+</script></body></html>
